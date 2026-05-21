@@ -1,0 +1,23 @@
+version : 2
+
+sources : 
+  - name : src
+    database : sourcedb
+    schema : mk_mall 
+
+    tables : 
+      - name : regions
+        description: Table for regional information
+        columns:
+          - name: n_regionkey
+            description: unique ID for each region
+      - name : nations
+      - name : customers
+      - name: orders2
+      - name: suppliers
+      - name: lineitems
+      - name: partsupps
+      - name: parts
+      # - name: part_supps
+      
+      

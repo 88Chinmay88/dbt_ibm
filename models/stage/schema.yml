@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_nations
+    columns:
+      - name: nation_id
+        tests:
+          - unique
+          - not_null
+      - name: region_id
+        description: Foreign Key for regions table 
+        data_tests:
+          - relationships:
+              arguments: 
+                to: ref('stg_regions')
+                field: region_id
+          
+
+  - name: stg_regions
+    columns:
+      - name: name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['MIDDLE EAST', 'EUROPE', 'AFRICA', 'AMERICA','ASIA','India','Nepal']
+              config:
+                store_failures: true
+
+seeds:
+  - name: supplier_names
+    config: 
+      alias: suppnames
+
